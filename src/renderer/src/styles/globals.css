@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 84% 5%;
+    --primary: 222 47% 11%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214 32% 91%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222 84% 5%;
+    --foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 217 33% 17%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 33% 17%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    height: 100vh;
+  }
+  #root {
+    height: 100vh;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Electron window frame drag */
+.drag-region {
+  -webkit-app-region: drag;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Code editor syntax highlighting */
+.code-highlight {
+  color: hsl(var(--foreground));
+}
+.code-highlight .hl-keyword {
+  color: #c678dd;
+  font-weight: 600;
+}
+.code-highlight .hl-string {
+  color: #98c379;
+}
+.code-highlight .hl-comment {
+  color: #5c6370;
+  font-style: italic;
+}
+.code-highlight .hl-number {
+  color: #d19a66;
+}
+.code-highlight .hl-builtin {
+  color: #e5c07b;
+}
+.code-highlight .hl-function {
+  color: #61afef;
+}
+.code-highlight .hl-operator {
+  color: #56b6c2;
+}
+.code-highlight .hl-bracket {
+  color: hsl(var(--foreground) / 0.7);
+}
+
+/* Light mode overrides */
+:root:not(.dark) .code-highlight .hl-keyword {
+  color: #7c3aed;
+}
+:root:not(.dark) .code-highlight .hl-string {
+  color: #16a34a;
+}
+:root:not(.dark) .code-highlight .hl-comment {
+  color: #9ca3af;
+}
+:root:not(.dark) .code-highlight .hl-number {
+  color: #c2410c;
+}
+:root:not(.dark) .code-highlight .hl-builtin {
+  color: #b45309;
+}
+:root:not(.dark) .code-highlight .hl-function {
+  color: #2563eb;
+}
+:root:not(.dark) .code-highlight .hl-operator {
+  color: #0891b2;
+}
+
+/* Canvas node hover actions */
+g:hover > .canvas-node-actions {
+  opacity: 1 !important;
+  transition: opacity 0.15s ease;
+}

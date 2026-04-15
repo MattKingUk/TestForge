@@ -1,0 +1,9 @@
+node_modules/
+out/
+dist/
+.testforge-screenshots/
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.env
